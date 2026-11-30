@@ -42,7 +42,8 @@ def train(df_train: pd.DataFrame, method: str = "lora", model_name: str = DEFAUL
     tokenizer = AutoTokenizer.from_pretrained(model_name)
     if tokenizer.pad_token is None:
         tokenizer.pad_token = tokenizer.eos_token
-    model = AutoModelForCausalLM.from_pretrained(model_name)
+        # float32 obligatoire : le GPU T4 ne gère pas l'entraînement en bfloat16
+    model = AutoModelForCausalLM.from_pretrained(model_name).float()
 
     if method == "lora":
         from peft import LoraConfig, get_peft_model
