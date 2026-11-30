@@ -10,3 +10,4 @@ accelerate>=0.33
 lime>=0.2.0.1
 shap>=0.45
 jupyter
+kagglehub
