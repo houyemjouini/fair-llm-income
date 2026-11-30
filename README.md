@@ -63,11 +63,9 @@ Chaque ligne du dataset est transformée en phrase (*« Age: 38. Education: Mast
 
 | # | Méthode | Principe | Coût |
 |---|---|---|---|
-| M1 | **Prompt engineering** (zero-shot / few-shot) | Aucun entraînement : on donne des exemples dans le prompt | Très faible |
+| M1 | **Distillation** | Un petit modèle élève (SmolLM2-135M) imite les réponses du professeur (M2 LoRA) | Faible |
 | M2 | **LoRA** (PEFT) | On entraîne seulement de petites matrices ajoutées au modèle | Moyen |
 | M3 | **Fine-tuning complet** | On ré-entraîne tous les poids | Élevé |
-
-> ⚠️ Ces trois méthodes sont à **aligner avec celles du cours 3 (Fine-tuning)**. Si le cours en présente d'autres (par exemple RAG), il suffit de remplacer une ligne du tableau et la section correspondante du notebook.
 
 **Critères du benchmark** : accuracy, F1, demographic parity, disparate impact, equal opportunity, temps d'entraînement et d'inférence.
 **Choix final** : le meilleur **compromis performance / équité**, pas seulement la meilleure accuracy.
